@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/schemas/marketplace.schema.json",
+  "name": "canary-mcp-bundle",
+  "owner": {
+    "name": "Bri Stevenski",
+    "url": "https://github.com/bri-stevenski"
+  },
+  "description": "Personal MCP server bundle — installs a curated set of MCP servers as a single plugin across machines and projects.",
+  "plugins": [
+    {
+      "name": "mcp-bundle",
+      "source": "./",
+      "description": "Bundles the harness and playwright MCP servers so one install provisions both anywhere.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Bri Stevenski",
+        "url": "https://github.com/bri-stevenski"
+      },
+      "homepage": "https://github.com/bri-stevenski/canary-mcp-bundle",
+      "license": "MIT",
+      "keywords": [
+        "mcp",
+        "harness",
+        "playwright",
+        "bundle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/schemas/plugin.schema.json",
+  "name": "mcp-bundle",
+  "version": "0.1.0",
+  "description": "Bundles a curated set of MCP servers (harness + playwright) so a single plugin install provisions them on any machine or project.",
+  "author": {
+    "name": "Bri Stevenski",
+    "url": "https://github.com/bri-stevenski"
+  },
+  "license": "MIT"
+}
