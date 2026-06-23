@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/schemas/plugin.schema.json",
   "name": "mcp-bundle",
-  "version": "0.2.0",
-  "description": "Bundles a curated set of MCP servers (canary, harness, playwright, context7) so a single plugin install provisions them on any machine or project.",
+  "version": "0.2.1",
+  "description": "Bundles a curated set of MCP servers (canary, harness, playwright, context7) so a single plugin install provisions them on any machine or project. NOTE: playwright and context7 run via npx @latest (unpinned) — this intentionally trusts the npm registry to deliver current versions on each launch. Pin versions in .mcp.json if you need deterministic, vetted installs.",
   "author": {
     "name": "Bri Stevenski",
     "url": "https://github.com/bri-stevenski"

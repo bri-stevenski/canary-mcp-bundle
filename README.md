@@ -81,6 +81,25 @@ reinstall or `/reload-plugins`.
 > servers already provided by other plugins (e.g. `github`, `supabase`)
 > should not be re-declared.
 
+## Security / supply-chain trust
+
+`playwright` and `context7` launch via `npx` against the **`@latest`**
+(unpinned) package. This is a deliberate choice for always-current tools,
+and it carries a trust assumption: **each launch fetches and executes
+whatever the npm registry currently serves** for those packages. A
+compromised or malicious release would run locally with your privileges.
+
+If you want deterministic, vetted installs instead, pin exact versions in
+[`.mcp.json`](.mcp.json) and bump them intentionally:
+
+```json
+"playwright": { "command": "npx", "args": ["@playwright/mcp@0.0.76"] },
+"context7":   { "command": "npx", "args": ["-y", "@upstash/context7-mcp@3.2.2"] }
+```
+
+`canary` and `harness` run from binaries already on your `PATH`, so their
+trust boundary is your own machine setup, not the registry.
+
 ## Tool naming
 
 Bundled tools are exposed as
