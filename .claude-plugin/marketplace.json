@@ -10,8 +10,8 @@
     {
       "name": "mcp-bundle",
       "source": "./",
-      "description": "Bundles the harness and playwright MCP servers so one install provisions both anywhere.",
-      "version": "0.1.0",
+      "description": "Bundles the canary, harness, playwright, and context7 MCP servers so one install provisions them anywhere.",
+      "version": "0.2.0",
       "author": {
         "name": "Bri Stevenski",
         "url": "https://github.com/bri-stevenski"

@@ -9,20 +9,41 @@ per project.
 
 | Server | Command | Purpose |
 | ------ | ------- | ------- |
+| `canary` | `canary-mcp` | canary test-automation MCP tools |
 | `harness` | `harness-mcp` | harness engineering MCP tools |
 | `playwright` | `npx @playwright/mcp@latest` | browser automation / E2E tooling |
+| `context7` | `npx -y @upstash/context7-mcp` | up-to-date library docs / code examples |
 
-Both are local **stdio** servers launched from `PATH`, so the plugin is
-fully relocatable — no absolute paths and no secrets baked in.
+All are local **stdio** servers launched from `PATH`, so the plugin is
+fully relocatable — no absolute paths and no secrets baked in. The keys are
+ordered by how often they're reached for; note that Claude Code loads every
+server in the map at once, so the order is for readability, not runtime
+priority.
 
 ## Prerequisites
 
 The plugin only declares *how* to launch each server; the runtimes must
 exist on the host:
 
+- **`canary`** — `canary-mcp` must be installed and on `PATH`.
 - **`harness`** — `harness-mcp` must be installed and on `PATH`.
 - **`playwright`** — Node.js with `npx` available (the package is fetched
   on first run via `@playwright/mcp@latest`).
+- **`context7`** — Node.js with `npx` available. Works keyless on the free
+  tier; for higher rate limits add `"--api-key", "${CONTEXT7_API_KEY}"` to
+  its `args` in [`.mcp.json`](.mcp.json) and export `CONTEXT7_API_KEY`.
+
+## Companion plugins (not MCP servers)
+
+Some tools you may want alongside this bundle are distributed as **Claude
+Code plugins**, not MCP servers, so they can't live in `.mcp.json`. Install
+them separately:
+
+- **superpowers** — the obra/Jesse Vincent agentic skills framework:
+
+  ```bash
+  /plugin install superpowers@claude-plugins-official
+  ```
 
 ## Install
 
